@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portafolio — El Duelo</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --sage:#4a7c59;--sage-light:#e8f0eb;--sage-mid:#8fb89a;
+  --warm:#c9a87c;--warm-light:#fdf6ec;
+  --dark:#1c2b22;--text:#2d3b30;--muted:#5a6b5d;
+  --line:#d4dfd6;--white:#fff;--bg:#f5f7f5;
+}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.7}
+nav{position:sticky;top:0;z-index:100;background:rgba(245,247,245,0.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:0 1.5rem}
+nav ul{display:flex;list-style:none;overflow-x:auto;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav a{display:block;padding:.85rem 1rem;font-size:12.5px;font-weight:500;color:var(--muted);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+nav a:hover{color:var(--sage);border-bottom-color:var(--sage)}
+.hero{background:var(--dark);color:#fff;padding:5rem 2rem 4rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 65% 35%,rgba(74,124,89,.38) 0%,transparent 58%),radial-gradient(ellipse at 20% 80%,rgba(201,168,124,.2) 0%,transparent 50%);pointer-events:none}
+.hero-tag{display:inline-block;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--sage-mid);border:1px solid rgba(143,184,154,.4);padding:4px 14px;border-radius:20px;margin-bottom:1.5rem}
+.hero h1{font-family:Georgia,serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:normal;line-height:1.2;margin-bottom:.9rem}
+.hero h1 em{font-style:italic;color:var(--warm)}
+.hero-sub{font-size:14px;color:rgba(255,255,255,.58);max-width:520px;margin:0 auto 2rem}
+.hero-credits{display:flex;justify-content:center;gap:1.1rem;flex-wrap:wrap;margin-top:2rem;padding-top:2rem;border-top:1px solid rgba(255,255,255,.1)}
+.credit-chip{display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.8)}
+.av{width:34px;height:34px;border-radius:50%;background:var(--sage);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:#fff;border:1.5px solid rgba(255,255,255,.2);flex-shrink:0}
+section{padding:4rem 2rem;max-width:880px;margin:0 auto}
+section+section{border-top:1px solid var(--line)}
+.sec-label{font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--sage);margin-bottom:.4rem}
+h2{font-family:Georgia,serif;font-size:1.85rem;font-weight:normal;color:var(--dark);margin-bottom:1.4rem;line-height:1.25}
+p{color:var(--text);margin-bottom:1rem;line-height:1.75}
+p:last-child{margin-bottom:0}
+.bq{background:var(--sage-light);border-left:3px solid var(--sage);padding:1.2rem 1.5rem;border-radius:0 8px 8px 0;margin:2rem 0;font-family:Georgia,serif;font-style:italic;font-size:1rem;color:var(--dark)}
+.just-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:1.5rem}
+.just-card{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:1.2rem}
+.just-icon{font-size:22px;margin-bottom:.6rem;display:block}
+.just-card h3{font-size:13.5px;font-weight:600;color:var(--dark);margin-bottom:.35rem}
+.just-card p{font-size:13px;color:var(--muted);margin:0;line-height:1.6}
+.tl{margin-top:2rem;position:relative;padding-left:2rem}
+.tl::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--sage),var(--warm))}
+.tl-item{margin-bottom:1.9rem;position:relative}
+.tl-dot{position:absolute;left:-2rem;top:5px;width:14px;height:14px;border-radius:50%;background:var(--sage);border:2px solid var(--bg);box-shadow:0 0 0 2px var(--sage)}
+.tl-stage{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--sage);margin-bottom:2px}
+.tl-title{font-family:Georgia,serif;font-size:1rem;color:var(--dark);margin-bottom:3px}
+.tl-desc{font-size:13px;color:var(--muted);margin:0;line-height:1.6}
+.rel-banner{background:linear-gradient(135deg,var(--sage-light) 0%,var(--warm-light) 100%);border:1px solid var(--line);border-radius:12px;padding:1.5rem 1.75rem;margin-top:2rem}
+.rel-banner h3{font-family:Georgia,serif;font-size:1.05rem;color:var(--dark);margin-bottom:.6rem;font-weight:normal;font-style:italic}
+.rel-banner p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.65}
+.vid-author-title{font-family:Georgia,serif;font-size:1.1rem;color:var(--dark);margin:2.2rem 0 .9rem;border-left:3px solid var(--sage);padding-left:.75rem;font-weight:normal}
+.vid-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.1rem;margin-bottom:.5rem}
+.vid-card{background:var(--white);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.vid-embed{aspect-ratio:16/9;background:#000}
+.vid-embed iframe{width:100%;height:100%;border:none;display:block}
+.vid-ext{aspect-ratio:16/9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-decoration:none;transition:opacity .2s}
+.vid-ext:hover{opacity:.88}
+.vid-ext-label{font-size:13px;font-weight:500}
+.vid-ext-sub{font-size:11px;opacity:.75}
+.vid-ig{background:linear-gradient(135deg,#833ab4 0%,#fd1d1d 50%,#fcb045 100%)}
+.vid-ig .vid-ext-label,.vid-ig .vid-ext-sub{color:white}
+.vid-gdrive{background:linear-gradient(135deg,#1a73e8 0%,#34a853 100%)}
+.vid-gdrive .vid-ext-label,.vid-gdrive .vid-ext-sub{color:white}
+.vid-yt{background:linear-gradient(135deg,#ff0000 0%,#cc0000 100%)}
+.vid-yt .vid-ext-label,.vid-yt .vid-ext-sub{color:white}
+.vid-info{padding:.85rem 1rem}
+.vid-author{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--sage);margin-bottom:2px}
+.vid-ttl{font-size:13.5px;font-weight:500;color:var(--dark);margin:0}
+.vid-note{font-size:11.5px;color:var(--muted);margin:.6rem 0 0;font-style:italic;text-align:center}
+.concl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:1.1rem;margin-top:1.5rem}
+.concl-card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:1.5rem;position:relative}
+.concl-badge{position:absolute;top:-11px;right:1rem;background:var(--warm);color:#fff;font-size:10.5px;font-weight:600;padding:3px 12px;border-radius:20px;letter-spacing:.04em}
+.concl-name{font-size:13.5px;font-weight:600;color:var(--dark);margin-bottom:.85rem;display:flex;align-items:center;gap:8px}
+.c-av{width:28px;height:28px;border-radius:50%;background:var(--sage-light);color:var(--sage);display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;flex-shrink:0}
+.concl-text{font-size:13.5px;color:var(--muted);line-height:1.7;margin:0}
+.bib-list{margin-top:1.5rem;list-style:none}
+.bib-list li{font-size:13px;color:var(--muted);line-height:1.75;padding:.7rem 0 .7rem 2rem;border-bottom:1px dashed var(--line);text-indent:-2rem}
+.bib-list li:last-child{border-bottom:none}
+footer{background:var(--dark);color:rgba(255,255,255,.5);text-align:center;padding:2rem;font-size:12.5px;margin-top:2rem}
+footer strong{color:rgba(255,255,255,.85)}
+</style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="#intro">Introducción</a></li>
+    <li><a href="#justificacion">Justificación</a></li>
+    <li><a href="#marco">Marco conceptual</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#conclusiones">Conclusiones</a></li>
+    <li><a href="#bibliografia">Referencias</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Psicología y Curso de Vida</div>
+  <h1>El Duelo a través del<br><em>Ciclo Vital</em></h1>
+  <p class="hero-sub">Portafolio digital sobre el proceso del duelo y su relación con el desarrollo humano</p>
+  <div class="hero-credits">
+    <div class="credit-chip"><div class="av">ME</div>Mariana Espinosa Chacón</div>
+    <div class="credit-chip"><div class="av">SD</div>Santiago Duran Garrido</div>
+    <div class="credit-chip"><div class="av">CD</div>Charik De Las Aguas Vega</div>
+    <div class="credit-chip"><div class="av">DM</div>Daniela Meek Palomino</div>
+  </div>
+</div>
+
+<section id="intro">
+  <p class="sec-label">01 / Introducción</p>
+  <h2>¿Qué es el duelo?</h2>
+  <p>El duelo es un proceso emocional y psicológico que experimentan las personas ante la pérdida de un ser querido u otra situación significativa. También es una experiencia universal que atraviesa todas las etapas del desarrollo humano, pero su vivencia y significado cambian según la edad, la historia personal y el contexto cultural. Desde la psicología, comprender el duelo implica reconocer sus dimensiones emocionales, cognitivas, sociales y espirituales, así como los modelos teóricos que orientan su abordaje. De igual manera, permite reconocer cómo varía su manifestación según la etapa de vida, facilitando un acompañamiento más adecuado y humano.</p>
+  <p>Durante el transcurso de la vida, el duelo adquiere diferentes significados y formas de expresión. En la infancia, por ejemplo, la comprensión de la muerte es limitada y se construye progresivamente; en la adolescencia, las emociones suelen ser más intensas y complejas; mientras que en la adultez y la vejez, el duelo puede estar acompañado de experiencias previas que influyen en su afrontamiento. Por ello, es fundamental analizar el duelo desde la psicología del desarrollo, ya que ayuda a entender cómo las capacidades cognitivas, emocionales y sociales influyen en la manera en que las personas enfrentan la pérdida.</p>
+  <div class="bq">"En este portafolio presentamos un análisis colaborativo sobre diferentes modelos y conceptos del duelo, junto con su relación con la infancia, la adolescencia, la adultez y la vejez. Este trabajo busca integrar teoría y vivencia, promoviendo una mirada sensible, ética y humanizada frente al proceso de duelo."</div>
+</section>
+
+<section id="justificacion">
+  <p class="sec-label">02 / Justificación</p>
+  <h2>¿Por qué estudiar el duelo?</h2>
+  <p>Es importante comprender el duelo y la muerte desde una perspectiva psicológica y del desarrollo porque ambas experiencias afectan profundamente las emociones, los pensamientos y la forma en que las personas se adaptan a los cambios de la vida. La psicología permite entender que el duelo no es solo tristeza, sino un proceso complejo que puede incluir negación, enojo, culpa, ansiedad o aceptación. Conocer esto ayuda a brindar un apoyo adecuado, prevenir complicaciones emocionales como la depresión o el aislamiento, y reconocer que cada persona vive su duelo de manera distinta.</p>
+  <p>Además, desde la perspectiva del desarrollo humano, la comprensión del duelo y la muerte cambia según la edad y la etapa vital. Un niño no puede entender la permanencia de la muerte, un adolescente puede cuestionarla de manera existencial, y un adulto puede verla con mayor cercanía o reflexión. Por eso, analizar el duelo desde el desarrollo permite acompañar a cada persona de acuerdo con sus necesidades cognitivas, emocionales y sociales, favoreciendo una adaptación más saludable ante la pérdida.</p>
+  <div class="just-grid">
+    <div class="just-card"><span class="just-icon">🧠</span><h3>Salud mental</h3><p>Un duelo no elaborado puede derivar en depresión, ansiedad o duelo complicado, afectando la calidad de vida.</p></div>
+    <div class="just-card"><span class="just-icon">🔄</span><h3>Experiencia universal</h3><p>Toda persona experimenta pérdidas. Comprender el duelo permite acompañar mejor a quienes lo atraviesan.</p></div>
+    <div class="just-card"><span class="just-icon">👶</span><h3>Perspectiva evolutiva</h3><p>El duelo varía según la etapa del ciclo vital, lo que exige intervenciones precisas, sensibles y contextualizadas.</p></div>
+    <div class="just-card"><span class="just-icon">🤝</span><h3>Rol del psicólogo</h3><p>Los profesionales deben estar formados para acompañar procesos de duelo de manera ética y fundamentada.</p></div>
+  </div>
+</section>
+
+<section id="marco">
+  <p class="sec-label">03 / Marco conceptual</p>
+  <h2>Desarrollo humano y duelo</h2>
+  <div class="rel-banner">
+    <h3>Relación entre desarrollo y duelo</h3>
+    <p>El desarrollo humano y el duelo están íntimamente vinculados: a medida que la persona avanza en su ciclo vital, sus capacidades cognitivas, emocionales y sociales evolucionan, transformando también la manera en que comprende y procesa la pérdida. No es lo mismo el duelo de un niño que apenas entiende la permanencia de la muerte, que el de un adulto mayor que ha acumulado múltiples pérdidas a lo largo de su vida. Cada etapa del desarrollo ofrece recursos distintos para afrontar el dolor, y a su vez, el duelo puede convertirse en un motor de crecimiento y resignificación personal cuando se acompaña de manera adecuada.</p>
+  </div>
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <p class="tl-stage">Infancia</p>
+      <p class="tl-title">Comprensión limitada de la muerte</p>
+      <p class="tl-desc">Según Piaget, el pensamiento preoperacional limita la comprensión de la irreversibilidad. El duelo se expresa a través del juego, la regresión y cambios conductuales. Requiere explicaciones claras y fuerte apoyo afectivo.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#6b9e7a;box-shadow:0 0 0 2px #6b9e7a"></div>
+      <p class="tl-stage">Adolescencia</p>
+      <p class="tl-title">Duelo e identidad en construcción</p>
+      <p class="tl-desc">En plena búsqueda de identidad (Erikson), las pérdidas pueden amplificar la crisis normativa. Las emociones son intensas y complejas. El grupo de pares juega un papel protector fundamental.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#9db87c;box-shadow:0 0 0 2px #9db87c"></div>
+      <p class="tl-stage">Adultez</p>
+      <p class="tl-title">Pérdidas múltiples y roles sociales</p>
+      <p class="tl-desc">Las pérdidas se ligan a roles (pareja, hijos, trabajo). El duelo coexiste con responsabilidades familiares y laborales. El modelo de Worden plantea tareas activas de elaboración.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--warm);box-shadow:0 0 0 2px var(--warm)"></div>
+      <p class="tl-stage">Vejez</p>
+      <p class="tl-title">Duelo acumulativo e integración vital</p>
+      <p class="tl-desc">Erikson describe la tarea de integridad vs. desesperación. Las pérdidas acumuladas requieren resignificación del sentido de vida (Frankl) y una mirada reflexiva sobre el ciclo vital.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:#c9a87c;box-shadow:0 0 0 2px #c9a87c"></div>
+      <p class="tl-stage">Modelos teóricos</p>
+      <p class="tl-title">Principales marcos explicativos</p>
+      <p class="tl-desc">Kübler-Ross (5 etapas), Worden (4 tareas), Stroebe & Schut (modelo dual del procesamiento) y Bonanno (resiliencia) ofrecen marcos complementarios para comprender el proceso del duelo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos">
+  <p class="sec-label">04 / Videos</p>
+  <h2>Material audiovisual del grupo</h2>
+  <p style="color:var(--muted);font-size:14px">Cada integrante presenta sus videos explicativos sobre el duelo y el desarrollo humano.</p>
+
+  <!-- MARIANA — botones YouTube Shorts -->
+  <p class="vid-author-title">Mariana Espinosa Chacón</p>
+  <div class="vid-grid">
+    <div class="vid-card">
+      <a class="vid-ext vid-yt" href="https://youtube.com/shorts/9C_-RFGTPR4" target="_blank" rel="noopener">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        <p class="vid-ext-label">Ver Short en YouTube</p>
+        <p class="vid-ext-sub">Video 1 — Mariana</p>
+      </a>
+      <div class="vid-info"><p class="vid-author">Mariana Espinosa Chacón</p><p class="vid-ttl">Video 1 — Mariana</p></div>
+    </div>
+    <div class="vid-card">
+      <a class="vid-ext vid-yt" href="https://youtube.com/shorts/wASBJm1fgAU" target="_blank" rel="noopener">
+        <svg width="38" height="38" viewBox="0 0 24 24" fill="white"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1C4.5 20.5 12 20.5 12 20.5s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.7 15.5V8.5l6.3 3.5-6.3 3.5z"/></svg>
+        <p class="vid-ext-label">Ver Short en YouTube</p>
+        <p class="vid-ext-sub">Video 2 — Mariana</p>
+      </a>
+      <div class="vid-info"><p class="vid-author">Mariana Espinosa Chacón</p><p class="vid-ttl">Video 2 — Mariana</p></div>
+    </div>
+  </div>
+
+  <!-- SANTIAGO — Instagram -->
+  <p class="vid-author-title">Santiago Duran Garrido</p>
+  <div class="vid-grid">
+    <div class="vid-card">
+      <a class="vid-ext vid-ig" href="https://www.instagram.com/p/DXuC0Lpjl1h/" target="_blank" rel="noopener">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="white" stroke="none"/></svg>
+        <p class="vid-ext-label">Ver video 1 en Instagram</p>
+        <p class="vid-ext-sub">Toca para abrir</p>
+      </a>
+      <div class="vid-info"><p class="vid-author">Santiago Duran Garrido</p><p class="vid-ttl">Video 1 — Santiago</p></div>
+    </div>
+    <div class="vid-card">
+      <a class="vid-ext vid-ig" href="https://www.instagram.com/p/DXuDFleDrzT/" target="_blank" rel="noopener">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="white" stroke="none"/></svg>
+        <p class="vid-ext-label">Ver video 2 en Instagram</p>
+        <p class="vid-ext-sub">Toca para abrir</p>
+      </a>
+      <div class="vid-info"><p class="vid-author">Santiago Duran Garrido</p><p class="vid-ttl">Video 2 — Santiago</p></div>
+    </div>
+  </div>
+
+  <!-- CHARIK — Instagram -->
+  <p class="vid-author-title">Charik De Las Aguas Vega</p>
+  <div class="vid-grid">
+    <div class="vid-card">
+      <a class="vid-ext vid-ig" href="https://www.instagram.com/reel/DXzGcwduQIq/" target="_blank" rel="noopener">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="white" stroke="none"/></svg>
+        <p class="vid-ext-label">Ver video 1 en Instagram</p>
+        <p class="vid-ext-sub">Toca para abrir</p>
+      </a>
+      <div class="vid-info"><p class="vid-author">Charik De Las Aguas Vega</p><p class="vid-ttl">Video 1 — Charik</p></div>
+    </div>
+    <div class="vid-card">
+      <a class="vid-ext vid-ig" href="https://www.instagram.com/reel/DXzHJViOmjU/" target="_blank" rel="noopener">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="white" stroke="none"/></svg>
+        <p class="vid-ext-label">Ver video 2 en Instagram</p>
+        <p class="vid-ext-sub">Toca para abrir</p>
+      </a>
+      <div class="vid-info"><p class="vid-author">Charik De Las Aguas Vega</p><p class="vid-ttl">Video 2 — Charik</p></div>
+    </div>
+  </div>
+
+  <!-- DANIELA — Google Drive -->
+  <p class="vid-author-title">Daniela Meek Palomino</p>
+  <div class="vid-grid">
+    <div class="vid-card">
+      <a class="vid-ext vid-gdrive" href="https://drive.google.com/file/d/1HCwvLhtb77nlH4ELlOBMJ80MKP4Zjs_X/view?usp=sharing" target="_blank" rel="noopener">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 19h20L12 2z"/></svg>
+        <p class="vid-ext-label">Ver video 1 en Google Drive</p>
+        <p class="vid-ext-sub">Toca para abrir</p>
+      </a>
+      <div class="vid-info"><p class="vid-author">Daniela Meek Palomino</p><p class="vid-ttl">Video 1 — Daniela</p></div>
+    </div>
+    <div class="vid-card">
+      <a class="vid-ext vid-gdrive" href="https://drive.google.com/file/d/1Rc_dKnuwWZQb2TE64fEfxWwViPwVhWmr/view?usp=sharing" target="_blank" rel="noopener">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 19h20L12 2z"/></svg>
+        <p class="vid-ext-label">Ver video 2 en Google Drive</p>
+        <p class="vid-ext-sub">Toca para abrir</p>
+      </a>
+      <div class="vid-info"><p class="vid-author">Daniela Meek Palomino</p><p class="vid-ttl">Video 2 — Daniela</p></div>
+    </div>
+  </div>
+  <p class="vid-note">Los videos se abren en su plataforma correspondiente al hacer clic.</p>
+</section>
+
+<!-- CONCLUSIONES -->
+<section id="conclusiones">
+  <p class="sec-label">05 / Conclusiones</p>
+  <h2>Reflexiones finales del grupo</h2>
+  <p style="color:var(--muted);font-size:14px">Cada integrante comparte su reflexión personal sobre el proceso de aprendizaje y los aspectos más significativos del tema.</p>
+  <div class="concl-grid">
+    <div class="concl-card">
+      <span class="concl-badge">Mariana</span>
+      <p class="concl-name"><span class="c-av">ME</span>Mariana Espinosa Chacón</p>
+      <p class="concl-text">En pocas palabras, el duelo es un proceso complejo que varía según la etapa del desarrollo en la que se encuentre la persona. Comprender estas diferencias permite ofrecer un acompañamiento más empático y efectivo. A partir de este trabajo comprendí que el duelo no es un proceso uniforme ni lineal, sino una experiencia profundamente personal que cambia según la etapa del desarrollo. Cada momento del ciclo vital tiene su propia forma de significar la pérdida, y esto exige una mirada flexible, sensible y respetuosa. A lo largo de la realización del portafolio pude comprender que no existe una única forma de vivir el duelo, ya que cada individuo lo experimenta de manera particular, manifestando diferentes emociones, pensamientos y comportamientos frente a la pérdida. Así mismo pude entender que acompañar el duelo no implica acelerar la recuperación, sino respetar los tiempos, escuchar, validar y crear un ambiente seguro en el que la persona pueda reestructurarse sin sentirse sola.</p>
+    </div>
+    <div class="concl-card">
+      <span class="concl-badge">Santiago</span>
+      <p class="concl-name"><span class="c-av">SD</span>Santiago Duran Garrido</p>
+      <p class="concl-text">Tomando en cuenta lo visto, se puede concluir que comprender el duelo y la muerte desde la psicología y el desarrollo es fundamental para entender cómo las personas enfrentan la pérdida en cada etapa de la vida. Esto permite ofrecer apoyo adecuado, promover una adaptación saludable y reconocer que cada experiencia de duelo es única y depende de la edad, la madurez y las circunstancias personales. Además, este conocimiento ayuda a fortalecer la empatía y la sensibilidad hacia quienes atraviesan una pérdida, evitando juicios o expectativas incorrectas sobre cómo "deberían" sentirse. De esta manera, se favorecen relaciones de apoyo más humanas y respetuosas.</p>
+    </div>
+    <div class="concl-card">
+      <span class="concl-badge">Charik</span>
+      <p class="concl-name"><span class="c-av">CD</span>Charik De Las Aguas Vega</p>
+      <p class="concl-text">El duelo es un proceso natural y necesario que surge ante la pérdida de un ser querido y que se manifiesta de diferentes maneras según las características individuales y la etapa del desarrollo en la que se encuentre la persona. No todas las personas afrontan la pérdida de la misma forma, ya que intervienen factores emocionales, familiares, sociales y culturales que influyen en la manera de sentir y expresar el dolor. Por ello, comprender el duelo desde la psicología permite ofrecer un acompañamiento más humano y adecuado. Se evidencia que en la infancia el duelo requiere explicaciones claras y apoyo afectivo; en la adolescencia demanda escucha y orientación; en la adultez se relaciona con responsabilidades familiares y laborales; y en la vejez se asocia frecuentemente con pérdidas repetidas y reflexiones sobre la propia vida. Finalmente, el adecuado acompañamiento psicológico durante el duelo favorece la aceptación de la pérdida, la expresión saludable de emociones y la reconstrucción del proyecto de vida.</p>
+    </div>
+    <div class="concl-card">
+      <span class="concl-badge">Daniela</span>
+      <p class="concl-name"><span class="c-av">DM</span>Daniela Meek Palomino</p>
+      <p class="concl-text">El duelo no puede entenderse como una experiencia única ni predecible, ya que está profundamente influenciado por la etapa de vida, las vivencias personales y el entorno de cada individuo. Más que un proceso que deba "superarse", es una adaptación emocional que permite resignificar la pérdida y continuar con la vida desde una nueva perspectiva. A lo largo del desarrollo humano, el significado del duelo cambia, lo que evidencia la importancia de abordarlo de manera flexible y consciente, reconociendo que cada persona necesita formas distintas de apoyo. No se trata de evitar el dolor, sino de aprender a transitarlo de forma saludable. En este sentido, comprender el duelo implica también asumir una postura más humana frente al sufrimiento ajeno, donde acompañar no es intervenir en exceso, sino estar presente, respetar los tiempos y facilitar espacios donde las emociones puedan ser expresadas sin juicio.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCIAS -->
+<section id="bibliografia">
+  <p class="sec-label">06 / Referencias</p>
+  <h2>Referencias</h2>
+  <ul class="bib-list">
+    <li>Bonanno, G. A. (2004). Loss, trauma, and human resilience: Have we underestimated the human capacity to thrive after extremely aversive events? <em>American Psychologist, 59</em>(1), 20–28. https://doi.org/10.1037/0003-066X.59.1.20</li>
+    <li>Erikson, E. H. (1963). <em>Childhood and society</em> (2.ª ed.). W. W. Norton & Company.</li>
+    <li>Frankl, V. E. (1991). <em>El hombre en busca de sentido</em>. Herder Editorial. (Obra original publicada en 1946)</li>
+    <li>Kübler-Ross, E. (1969). <em>On death and dying</em>. Macmillan.</li>
+    <li>Kübler-Ross, E., & Kessler, D. (2005). <em>On grief and grieving: Finding the meaning of grief through the five stages of loss</em>. Scribner.</li>
+    <li>Papalia, D. E., Feldman, R. D., & Martorell, G. (2012). <em>Desarrollo humano</em> (12.ª ed.). McGraw-Hill.</li>
+    <li>Piaget, J. (1952). <em>The origins of intelligence in children</em>. International Universities Press.</li>
+    <li>Stroebe, M. S., & Schut, H. (1999). The dual process model of coping with bereavement: Rationale and description. <em>Death Studies, 23</em>(3), 197–224. https://doi.org/10.1080/074811899201046</li>
+    <li>Worden, J. W. (2009). <em>Grief counseling and grief therapy: A handbook for the mental health practitioner</em> (4.ª ed.). Springer.</li>
+  </ul>
+</section>
+
+<footer>
+  <strong>El Duelo a través del Ciclo Vital</strong><br>
+  Mariana Espinosa · Santiago Duran · Charik De Las Aguas · Daniela Meek<br>
+  Psicología y Curso de Vida · 2026
+</footer>
+
+</body>
+</html>
